@@ -81,14 +81,15 @@ permvault-rag/
 
 ```python
 class AclContext(BaseModel, frozen=True):
-    tenant_id: str            # non-empty
-    user_id: str              # non-empty
-    roles: frozenset[str]     # non-empty
+    tenant_id: str  # non-empty
+    user_id: str  # non-empty
+    roles: frozenset[str]  # non-empty
+
 
 class AclPredicate:
     @classmethod
     def from_context(cls, ctx: AclContext | None) -> "AclPredicate": ...  # raises MissingAclError
-    def to_qdrant(self) -> models.Filter: ...   # must: tenant_id == t AND allowed_roles any-of roles
+    def to_qdrant(self) -> models.Filter: ...  # must: tenant_id == t AND allowed_roles any-of roles
     def allows(self, tenant_id: str, allowed_roles: Collection[str]) -> bool: ...
 ```
 
@@ -117,37 +118,63 @@ All routes need `Authorization: Bearer <JWT>` except `/healthz`, `/metrics` and 
 | `GET /metrics`, `GET /healthz` | Prometheus; liveness |
 
 ```python
-class QueryRequest(BaseModel):          # extra="forbid"
-    question: str                       # 1..2000 characters
-    top_k: int = 8                      # 1..20
+class QueryRequest(BaseModel):  # extra="forbid"
+    question: str  # 1..2000 characters
+    top_k: int = 8  # 1..20
     mode: Literal["bm25", "dense", "hybrid", "multimodal"] = "multimodal"
     debug: bool = False
 
-class BBox(BaseModel):                  # fractions of the page, top-left origin
-    x0: float; y0: float; x1: float; y1: float
+
+class BBox(BaseModel):  # fractions of the page, top-left origin
+    x0: float
+    y0: float
+    x1: float
+    y1: float
+
 
 class Citation(BaseModel):
-    chunk_id: str; doc_id: str; title: str; page: int
+    chunk_id: str
+    doc_id: str
+    title: str
+    page: int
     kind: Literal["text", "table", "picture"]
-    bbox: BBox; snippet: str
+    bbox: BBox
+    snippet: str
 
-class StageScores(BaseModel):           # None means the stage did not return this page
-    bm25: float | None; dense: float | None; visual: float | None
-    bm25_rank: int | None; dense_rank: int | None; visual_rank: int | None
-    rrf: float; rerank: float | None
 
-class SearchHit(BaseModel):             # one page
-    doc_id: str; title: str; page: int
-    chunks: list[Citation]; scores: StageScores
+class StageScores(BaseModel):  # None means the stage did not return this page
+    bm25: float | None
+    dense: float | None
+    visual: float | None
+    bm25_rank: int | None
+    dense_rank: int | None
+    visual_rank: int | None
+    rrf: float
+    rerank: float | None
 
-class StageLatency(BaseModel):          # stage: bm25 | dense | visual | rrf | rerank
-    stage: str; state: Literal["ran", "disabled"]
-    ms: float | None; p50_ms: float | None; p95_ms: float | None
 
-class SearchResponse(BaseModel):        # POST /v1/search; also the `retrieval` event
-    hits: list[SearchHit]; stages: list[StageLatency]
+class SearchHit(BaseModel):  # one page
+    doc_id: str
+    title: str
+    page: int
+    chunks: list[Citation]
+    scores: StageScores
 
-class Answer(BaseModel):                # validated before anything is sent
+
+class StageLatency(BaseModel):  # stage: bm25 | dense | visual | rrf | rerank
+    stage: str
+    state: Literal["ran", "disabled"]
+    ms: float | None
+    p50_ms: float | None
+    p95_ms: float | None
+
+
+class SearchResponse(BaseModel):  # POST /v1/search; also the `retrieval` event
+    hits: list[SearchHit]
+    stages: list[StageLatency]
+
+
+class Answer(BaseModel):  # validated before anything is sent
     status: Literal["answered", "abstained"]
     text: str
     citations: list[Citation]
