@@ -103,7 +103,7 @@ jobs:
           curl -sf localhost:8000/ | grep -q PermVault
           test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/v1/documents)" = 401
           test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/metrics)" = 404
-          docker exec hosted sh -c 'echo "peak MB: $(($(cat /sys/fs/cgroup/memory.peak) / 1048576))"; grep oom_kill /sys/fs/cgroup/memory.events'
+          docker exec hosted sh -c 'echo "peak MB: $(($(cat /sys/fs/cgroup/memory.peak) / 1048576))"; awk "/^anon /{print \"held MB: \" int(\$2/1048576)}" /sys/fs/cgroup/memory.stat'
           docker exec hosted grep -q '^oom_kill 0$' /sys/fs/cgroup/memory.events
       - if: failure()
         run: docker logs hosted

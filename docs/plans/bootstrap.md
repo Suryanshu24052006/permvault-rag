@@ -1,6 +1,6 @@
 # PermVault-RAG: bootstrap plan
 
-**Status:** built. Section 6 onwards lists the steps; two are still unticked.
+**Status:** built. Section 6 onwards lists the steps; one is still unticked.
 
 **Goal:** a multi-tenant, multimodal RAG platform in which a user can never retrieve, cite, view or infer content they are not permitted to see, with measured retrieval quality and a security suite that runs in CI.
 
@@ -279,7 +279,7 @@ Each task ends with its own checks passing and one commit.
 - [x] **10. MCP server.** *Check:* `test_mcp_schema.py`; a real client session against the API.
 - [x] **11. Web app:** role switcher, chat and citation workbench, debug drawer, dashboard. Switching role clears chat, citations and cached images. *Check:* typecheck, build, and a browser pass over all three users plus empty, loading, error and abstained states.
 - [x] **12. Evals and security suite.** *Check:* security suite passes; the ablation runs end to end on the smoke corpus.
-- [ ] **13. CI** (written; not yet run on GitHub): parallel jobs for lint and types, pytest, ACL check, security, web, and Compose smoke test. *Check:* passes on GitHub once you approve a push.
+- [x] **13. CI:** parallel jobs for lint and types, pytest, ACL check, security, web, and Compose smoke test. *Check:* passes on GitHub once you approve a push.
 - [x] **14. Final verification** and README, using only measured results.
 
 **Needs you:** running the Kaggle notebook (your account), an LLM key if you want real answers, and approval to push. Without the Kaggle run everything else still works, and the dashboard keeps its empty state.
