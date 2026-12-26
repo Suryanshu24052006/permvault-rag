@@ -21,6 +21,10 @@ Many RAG systems search everything and hide the forbidden results afterwards, so
 
 ## What is inside
 
+[![Animated 3D diagram of how PermVault-RAG works](docs/how-it-works-3d.webp)](https://suryanshu24052006.github.io/Suryanshu24052006/#permvault)
+
+<sub>Click the diagram to rotate it in 3D.</sub>
+
 - **Hybrid search.** BM25 and dense vectors, fused per page with reciprocal rank fusion and reranked by a cross-encoder. ColQwen2 page-image search is built in and optional, because it needs a GPU.
 - **Citations on the page.** Each one opens the page image with the passage or table marked.
 - **A bounded agent** (LangGraph). At most three searches and 8,000 tokens per question. If the evidence is weak or a check on the model's reply fails, it declines to answer.
