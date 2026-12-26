@@ -273,13 +273,13 @@ Each task ends with its own checks passing and one commit.
 - [x] **4. AST check** with bad and good fixtures. *Check:* flags each bad snippet, passes on the repo.
 - [x] **5. Ingestion:** parse, chunk, render, text embeddings, upsert, demo corpus. *Check:* one PDF with a table yields JSON, DocLang with OTSL cells, page PNGs and boxes that overlay the right text; a document without roles is refused.
 - [x] **6. Retrieval:** RRF, dense, rerank, visual stage with a deterministic fake encoder for tests. *Check:* `test_rrf.py`; integration tests on a real Qdrant for all three storage modes.
-- [x] **7. Kaggle script:** resumable batches, row pooling, upload. Writes embeddings to a file first so an upload failure does not waste GPU time. *Check:* pooling unit tests on non-square grids; dry run on 4 pages.
+- [ ] **7. Kaggle script** (written; the GPU dry run is still to do): resumable batches, row pooling, upload. Writes embeddings to a file first so an upload failure does not waste GPU time. *Check:* pooling unit tests on non-square grids; dry run on 4 pages.
 - [x] **8. Agent.** *Check:* `test_agent_limits.py`.
 - [x] **9. API:** middleware, routes, SSE, metrics. *Check:* route tests including 401, 403, 404 parity and SSE order.
 - [x] **10. MCP server.** *Check:* `test_mcp_schema.py`; a real client session against the API.
 - [x] **11. Web app:** role switcher, chat and citation workbench, debug drawer, dashboard. Switching role clears chat, citations and cached images. *Check:* typecheck, build, and a browser pass over all three users plus empty, loading, error and abstained states.
 - [x] **12. Evals and security suite.** *Check:* security suite passes; the ablation runs end to end on the smoke corpus.
-- [x] **13. CI:** parallel jobs for lint and types, pytest, ACL check, security, web, and Compose smoke test. *Check:* passes on GitHub once you approve a push.
+- [ ] **13. CI** (written; not yet run on GitHub): parallel jobs for lint and types, pytest, ACL check, security, web, and Compose smoke test. *Check:* passes on GitHub once you approve a push.
 - [x] **14. Final verification** and README, using only measured results.
 
 **Needs you:** running the Kaggle notebook (your account), an LLM key if you want real answers, and approval to push. Without the Kaggle run everything else still works, and the dashboard keeps its empty state.
