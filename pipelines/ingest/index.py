@@ -98,7 +98,7 @@ def main() -> None:
     parser.add_argument("bundles", type=Path)
     args = parser.parse_args()
     client = QdrantClient(
-        url=os.environ.get("QDRANT_URL", "http://localhost:6333"),
+        url=os.environ.get("QDRANT_URL", "http://127.0.0.1:6333"),
         api_key=os.environ.get("QDRANT_API_KEY") or None,
     )
     metadata = MetadataStore(Path(os.environ.get("PERMVAULT_DB", "data/permvault.db")))

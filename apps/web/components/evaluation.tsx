@@ -194,6 +194,11 @@ function Report({ dataset, runs, security, ...run }: EvalResults) {
             </div>
           ))}
         </dl>
+        <ul className="max-w-prose list-disc space-y-1 pl-5 text-sm text-muted">
+          {run.notes.map((note) => (
+            <li key={note}>{note}</li>
+          ))}
+        </ul>
       </Section>
     </>
   );

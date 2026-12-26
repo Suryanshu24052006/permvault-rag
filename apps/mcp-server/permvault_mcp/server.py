@@ -112,7 +112,7 @@ def main() -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
-    api = ApiClient(os.environ.get("PERMVAULT_API_URL", "http://localhost:8000"))
+    api = ApiClient(os.environ.get("PERMVAULT_API_URL", "http://127.0.0.1:8000"))
     if args.http:
         build_server(api).run(
             "streamable-http", host=args.host, port=args.port, stateless_http=True

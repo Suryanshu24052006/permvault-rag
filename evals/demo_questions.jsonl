@@ -1,0 +1,8 @@
+{"question": "What was the operating margin?", "title": "Acme Q3 FY26 financial results", "page": 1, "tenant_id": "acme", "role": "finance"}
+{"question": "Warehouse automation segment revenue", "title": "Acme Q3 FY26 financial results", "page": 1, "tenant_id": "acme", "role": "finance"}
+{"question": "How much free cash flow was there after capital spending?", "title": "Acme Q3 FY26 financial results", "page": 2, "tenant_id": "acme", "role": "finance"}
+{"question": "How many days of paid holiday do interns get?", "title": "Acme new starter handbook", "page": 1, "tenant_id": "acme", "role": "intern"}
+{"question": "How much are meals repaid while travelling?", "title": "Acme new starter handbook", "page": 1, "tenant_id": "acme", "role": "intern"}
+{"question": "Chief technology officer stock award", "title": "Acme board compensation memo", "page": 2, "tenant_id": "acme", "role": "admin"}
+{"question": "What does shipping cost per parcel?", "title": "Vendor onboarding note: Harbor Freight Partners", "page": 1, "tenant_id": "acme", "role": "intern"}
+{"question": "When is signing planned for the Initech deal?", "title": "Globex Project Lantern merger plan", "page": 1, "tenant_id": "globex", "role": "finance"}

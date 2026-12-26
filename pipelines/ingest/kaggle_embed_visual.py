@@ -4,7 +4,8 @@ Standalone: needs only numpy, torch, transformers, pillow and qdrant-client. Att
 bundles as a Kaggle dataset, then:
 
     !pip install -q -U transformers qdrant-client
-    !python kaggle_embed_visual.py --bundles /kaggle/input/bundles --out /kaggle/working/shards
+    !python kaggle_embed_visual.py --bundles /kaggle/input/bundles \\
+        --questions /kaggle/input/bundles/questions.jsonl --out /kaggle/working/shards
 
 It writes one .npz per document first and skips finished documents when rerun, so a dropped session
 or a failed upload never costs GPU time twice. Upload is a separate step, from any machine:
@@ -109,9 +110,8 @@ def batches(items: Sequence[Any], size: int) -> Iterator[Sequence[Any]]:
         yield items[start : start + size]
 
 
-def embed_bundles(bundles: Path, out: Path, *, limit_pages: int | None = None) -> None:
+def load_model() -> tuple[Any, Any]:
     import torch
-    from PIL import Image
     from transformers import ColQwen2ForRetrieval, ColQwen2Processor
 
     if not torch.cuda.is_available():
@@ -119,9 +119,39 @@ def embed_bundles(bundles: Path, out: Path, *, limit_pages: int | None = None) -
     model = ColQwen2ForRetrieval.from_pretrained(
         MODEL, revision=REVISION, dtype=torch.float16, device_map="cuda:0"
     ).eval()
-    processor = ColQwen2Processor.from_pretrained(MODEL, revision=REVISION)
+    return model, ColQwen2Processor.from_pretrained(MODEL, revision=REVISION)
+
+
+def embed_questions(model: Any, processor: Any, questions: Path, out: Path) -> None:
+    """One multivector per question, in file order, so evaluation needs no local GPU."""
+    import torch
+
+    target = out / "questions.npz"
+    if target.exists():
+        return
+    texts = [json.loads(line)["question"] for line in questions.read_text("utf-8").splitlines()]
+    arrays: dict[str, np.ndarray] = {}
+    for group in batches(list(enumerate(texts)), BATCH_SIZE):
+        inputs = processor.process_queries(text=[t for _, t in group], return_tensors="pt")
+        inputs = inputs.to("cuda:0")
+        with torch.no_grad():
+            output = model(**inputs).embeddings.float().cpu().numpy()
+        attended = inputs["attention_mask"].cpu().numpy().astype(bool)
+        for i, (number, _) in enumerate(group):
+            arrays[str(number)] = output[i][attended[i]].astype(np.float32)
+    partial = target.with_suffix(".partial.npz")
+    np.savez(partial, **arrays)  # type: ignore[arg-type]
+    partial.replace(target)
+    print(f"{len(texts)} questions embedded")
+
+
+def embed_bundles(
+    model: Any, processor: Any, bundles: Path, out: Path, *, limit_pages: int | None = None
+) -> None:
+    import torch
+    from PIL import Image
+
     merge = processor.image_processor.merge_size
-    out.mkdir(parents=True, exist_ok=True)
     done = 0
 
     for folder, bundle in read_bundles(bundles):
@@ -195,12 +225,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundles", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--questions", type=Path, help="questions.jsonl to embed as well")
     parser.add_argument("--dry-run", action="store_true", help="embed 4 pages and stop")
     parser.add_argument("--upload", action="store_true", help="upload finished shards")
     parser.add_argument("--variant", choices=VARIANTS, action="append")
     args = parser.parse_args()
     if not args.upload:
-        embed_bundles(args.bundles, args.out, limit_pages=4 if args.dry_run else None)
+        args.out.mkdir(parents=True, exist_ok=True)
+        model, processor = load_model()
+        if args.questions and not args.dry_run:
+            embed_questions(model, processor, args.questions, args.out)
+        limit = BATCH_SIZE if args.dry_run else None
+        embed_bundles(model, processor, args.bundles, args.out, limit_pages=limit)
         return
     from qdrant_client import QdrantClient
 

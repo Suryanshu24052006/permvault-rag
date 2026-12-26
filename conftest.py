@@ -13,7 +13,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from permvault_api.auth import issue_token
@@ -29,7 +28,7 @@ from qdrant_client import QdrantClient
 
 from agents.graph.graph import AgentDeps
 from agents.graph.llm import LlmClient, StubLlm
-from pipelines.ingest.bundle import load_bundles
+from evals.dataset import fake_shards
 from pipelines.ingest.index import index_bundles
 from pipelines.ingest.kaggle_embed_visual import VARIANTS, upload_shards
 from pipelines.retrieve.encoders import HashingDense, HashingVisual, OverlapReranker
@@ -67,19 +66,6 @@ class Indexed:
             HashingVisual() if visual else None,
             latency,
         )
-
-
-def fake_shards(out: Path) -> None:
-    """Page vectors made from page text, so visual search has a known right answer."""
-    encoder = HashingVisual()
-    for _, bundle in load_bundles(DEMO):
-        arrays = {}
-        for page in bundle.pages:
-            text = " ".join(c.text for c in bundle.chunks if c.page == page.page)
-            vectors = np.array(encoder.embed_query(text), dtype=np.float32)
-            arrays[f"original_{page.page}"] = vectors
-            arrays[f"pooled_{page.page}"] = vectors
-        np.savez(out / f"{bundle.doc_id}.npz", **arrays)
 
 
 SETTINGS = Settings(jwt_secret="test-only-" + "x" * 40, env="demo")
@@ -134,7 +120,7 @@ def indexed(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Indexed]:
         list(pool.map(client.delete_collection, ["chunks", *(f"pages_{v}" for v in VARIANTS)]))
     folder = tmp_path_factory.mktemp("index")
     metadata = MetadataStore(folder / "test.db")
-    fake_shards(folder)
+    fake_shards(DEMO, folder)
     with ThreadPoolExecutor() as pool:
         uploads = [pool.submit(upload_shards, client, DEMO, folder, v) for v in VARIANTS]
         index_bundles(DEMO, metadata, client, HashingDense())

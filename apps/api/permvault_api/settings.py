@@ -15,7 +15,7 @@ class Settings:
     jwt_issuer: str = "permvault"
     jwt_audience: str = "permvault-api"
     web_origin: str = "http://localhost:3000"
-    qdrant_url: str = "http://localhost:6333"
+    qdrant_url: str = "http://127.0.0.1:6333"
     qdrant_api_key: str | None = None
     db_path: Path = Path("data/permvault.db")
     results_path: Path = Path("evals/results.json")
@@ -51,7 +51,7 @@ class Settings:
             jwt_secret=env.get("PERMVAULT_JWT_SECRET", ""),
             env=env.get("PERMVAULT_ENV", "production"),
             web_origin=env.get("PERMVAULT_WEB_ORIGIN", "http://localhost:3000"),
-            qdrant_url=env.get("QDRANT_URL", "http://localhost:6333"),
+            qdrant_url=env.get("QDRANT_URL", "http://127.0.0.1:6333"),
             qdrant_api_key=env.get("QDRANT_API_KEY") or None,
             db_path=Path(env.get("PERMVAULT_DB", "data/permvault.db")),
             results_path=Path(env.get("PERMVAULT_RESULTS", "evals/results.json")),

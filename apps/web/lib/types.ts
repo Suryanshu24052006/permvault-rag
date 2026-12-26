@@ -124,6 +124,7 @@ export interface EvalResults {
   generated_at: string;
   git_commit: string;
   hardware: string;
+  notes: string[];
   dataset: { name: string; revision: string; license: string; questions: number; pages: number };
   models: Record<string, string>;
   runs: EvalRun[];

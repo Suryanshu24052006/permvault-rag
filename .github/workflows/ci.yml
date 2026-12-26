@@ -1,0 +1,100 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_FROZEN: "1"
+
+jobs:
+  static:
+    name: Lint, types, ACL and pinning checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { version: "0.14.0", enable-cache: true }
+      - run: uv sync --extra api
+      - run: uv run --no-sync ruff check
+      - run: uv run --no-sync ruff format --check
+      - run: uv run --no-sync mypy
+      - run: uv run --no-sync python -m security.acl_ast_check
+      - run: uv run --no-sync python -m security.verify_checksums
+
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Unit and integration tests, run: pytest tests }
+          - { name: OWASP security suite, run: pytest security/tests }
+          - { name: Evaluation smoke run, run: python -m evals.run_ablation --smoke }
+    services:
+      qdrant:
+        image: qdrant/qdrant:v1.21.0@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23
+        ports: ["6399:6333"]
+        env:
+          QDRANT__STORAGE__OPTIMIZERS__DEFAULT_SEGMENT_NUMBER: "1"
+    env:
+      QDRANT_TEST_URL: http://127.0.0.1:6399
+      REQUIRE_QDRANT: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { version: "0.14.0", enable-cache: true }
+      - run: uv sync --extra api --extra mcp --extra ingest
+      - run: timeout 60 sh -c 'until curl -sf "$QDRANT_TEST_URL/healthz"; do sleep 1; done'
+      - run: uv run --no-sync ${{ matrix.run }}
+
+  web:
+    name: Web typecheck and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter web test
+      - run: pnpm --filter web typecheck
+      - run: pnpm --filter web build
+
+  compose:
+    name: Compose stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: echo "PERMVAULT_JWT_SECRET=$(openssl rand -hex 32)" > .env
+      - run: docker compose config --quiet
+      - run: docker compose up --build --detach --wait --wait-timeout 300
+      - name: Ask as two roles
+        run: |
+          ask() {
+            token=$(curl -sf localhost:8000/v1/demo/token -H 'content-type: application/json' -d "{\"user\":\"$1\"}" | jq -r .token)
+            curl -sf localhost:8000/v1/query -H "Authorization: Bearer $token" -H 'content-type: application/json' \
+              -d '{"question":"What is the chief executive base salary?"}'
+          }
+          ask admin | grep -q '640,000'
+          ! ask user_intern | grep -q '640,000'
+          curl -sf localhost:3000 | grep -q PermVault
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/v1/documents)" = 401
+      - if: failure()
+        run: docker compose logs --no-color
