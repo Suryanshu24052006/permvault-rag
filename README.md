@@ -5,6 +5,8 @@
 
 Ask questions across company documents and get cited answers, using only the pages your role may see.
 
+**[Try the live demo](https://permvault-rag.onrender.com)** or the [3D view](https://permvault-rag.onrender.com/pipeline/). No sign-up. It runs on a free host that sleeps when idle, so the first visit takes about a minute.
+
 Many RAG systems search everything and hide the forbidden results afterwards, so restricted text can still leak through answers, counts or scores. PermVault applies access rules **before** search. A page you may not see is never searched, scored, cited or counted.
 
 **Same question, two roles:** "What is the chief executive's base salary?"
