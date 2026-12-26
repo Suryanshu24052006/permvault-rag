@@ -1,0 +1,52 @@
+<doclang version="0.11">
+  <heading level="2">
+    <location value="128"/>
+    <location value="54"/>
+    <location value="384"/>
+    <location value="64"/>
+    Globex Project Lantern merger plan
+  </heading>
+  <text>
+    <location value="65"/>
+    <location value="70"/>
+    <location value="206"/>
+    <location value="76"/>
+    Document reference: GBX-MNA-3L77
+  </text>
+  <heading level="2">
+    <location value="65"/>
+    <location value="87"/>
+    <location value="93"/>
+    <location value="95"/>
+    Offer
+  </heading>
+  <text>
+    <location value="65"/>
+    <location value="101"/>
+    <location value="445"/>
+    <location value="115"/>
+    Globex plans to acquire Initech for $310 million in cash and stock. Revenue synergies are estimated at $22 million a year by the third year.
+  </text>
+  <heading level="2">
+    <location value="65"/>
+    <location value="125"/>
+    <location value="113"/>
+    <location value="134"/>
+    Timeline
+  </heading>
+  <text>
+    <location value="65"/>
+    <location value="140"/>
+    <location value="313"/>
+    <location value="146"/>
+    Signing is planned for 9 May. The deal stays confidential until then.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="60"/>
+    <location value="485"/>
+    <location value="138"/>
+    <location value="490"/>
+    Synthetic demo document
+  </page_footer>
+</doclang>

@@ -37,6 +37,7 @@ dev-mode-dirs = [".", "packages/core", "apps/api", "apps/mcp-server"]
 [tool.hatch.build.targets.wheel]
 packages = [
   "agents",
+  "demo",
   "evals",
   "pipelines",
   "apps/api/permvault_api",

@@ -1,0 +1,86 @@
+<doclang version="0.11">
+  <heading level="2">
+    <location value="155"/>
+    <location value="54"/>
+    <location value="357"/>
+    <location value="64"/>
+    Acme new starter handbook
+  </heading>
+  <text>
+    <location value="65"/>
+    <location value="70"/>
+    <location value="205"/>
+    <location value="76"/>
+    Document reference: ACM-ALL-2H08
+  </text>
+  <heading level="2">
+    <location value="65"/>
+    <location value="87"/>
+    <location value="148"/>
+    <location value="95"/>
+    Working hours
+  </heading>
+  <text>
+    <location value="65"/>
+    <location value="101"/>
+    <location value="436"/>
+    <location value="115"/>
+    Core hours are 10:00 to 16:00. Interns work up to 35 hours a week and agree remote days with their manager. Two remote days a week are normal.
+  </text>
+  <heading level="2">
+    <location value="65"/>
+    <location value="125"/>
+    <location value="120"/>
+    <location value="134"/>
+    Expenses
+  </heading>
+  <text>
+    <location value="65"/>
+    <location value="140"/>
+    <location value="446"/>
+    <location value="154"/>
+    Meals while travelling are repaid up to $45 a day. Submit receipts within 30 days. Anything above $200 needs approval before you buy it.
+  </text>
+  <heading level="2">
+    <location value="65"/>
+    <location value="164"/>
+    <location value="98"/>
+    <location value="173"/>
+    Leave
+  </heading>
+  <table>
+    <location value="64"/>
+    <location value="176"/>
+    <location value="355"/>
+    <location value="212"/>
+    <ched/>
+    Leave type
+    <ched/>
+    Interns
+    <ched/>
+    Employees
+    <nl/>
+    <rhed/>
+    Paid holiday (days a year)
+    <fcel/>
+    12
+    <fcel/>
+    24
+    <nl/>
+    <rhed/>
+    Sick leave (days a year)
+    <fcel/>
+    8
+    <fcel/>
+    12
+    <nl/>
+  </table>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="60"/>
+    <location value="485"/>
+    <location value="138"/>
+    <location value="490"/>
+    Synthetic demo document
+  </page_footer>
+</doclang>

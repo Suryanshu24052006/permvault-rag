@@ -21,7 +21,7 @@ from permvault_core.schemas import (
     PageView,
 )
 
-SNIPPET_CHARS = 320
+SNIPPET_CHARS = 1500  # longer than any chunk, so a snippet is the whole chunk
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -214,7 +214,8 @@ class MetadataStore:
                     text=row["text"],
                 )
                 for row in db.execute(
-                    "SELECT c.chunk_id, c.doc_id, c.page, c.text, d.tenant_id "
+                    "SELECT c.chunk_id, c.doc_id, c.page, d.tenant_id, "
+                    "d.title || char(10) || c.heading_path || char(10) || c.text AS text "
                     "FROM chunks c JOIN documents d USING (doc_id)"
                 )
             ]

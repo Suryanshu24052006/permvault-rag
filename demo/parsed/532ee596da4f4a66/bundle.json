@@ -1,0 +1,71 @@
+{
+ "doc_id": "532ee596da4f4a66",
+ "tenant_id": "acme",
+ "allowed_roles": [
+  "admin"
+ ],
+ "title": "Acme board compensation memo",
+ "source_sha256": "e25d4407799737d9ceeba993e949156d5777981e1444a240a632adf3209811af",
+ "parser_version": "docling 2.159.2",
+ "pages": [
+  {
+   "page": 1,
+   "width": 612.0,
+   "height": 792.0,
+   "image": "pages/1.png"
+  },
+  {
+   "page": 2,
+   "width": 792.0,
+   "height": 612.0,
+   "image": "pages/2.png"
+  }
+ ],
+ "chunks": [
+  {
+   "chunk_id": "532ee596da4f4a66-0000",
+   "page": 1,
+   "ordinal": 0,
+   "kind": "text",
+   "text": "Document reference: ACM-ADM-9X55",
+   "table_otsl": null,
+   "heading_path": "Acme board compensation memo",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.13739898989898996,
+    "x1": 0.40620915032679744,
+    "y1": 0.1490782828282829
+   }
+  },
+  {
+   "chunk_id": "532ee596da4f4a66-0001",
+   "page": 1,
+   "ordinal": 1,
+   "kind": "text",
+   "text": "The compensation committee proposes the packages below. This memo is restricted to administrators until the board votes on 14 March.",
+   "table_otsl": null,
+   "heading_path": "Proposed executive pay for FY27",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.19800505050505057,
+    "x1": 0.8657352941176467,
+    "y1": 0.22483585858585864
+   }
+  },
+  {
+   "chunk_id": "532ee596da4f4a66-0002",
+   "page": 2,
+   "ordinal": 2,
+   "kind": "table",
+   "text": "| Role                     | Base salary   | Target bonus   | Stock award   | Total      |\n|--------------------------|---------------|----------------|---------------|------------|\n| Chief executive          | $640,000      | $512,000       | $1,900,000    | $3,052,000 |\n| Chief financial officer  | $455,000      | $296,000       | $880,000      | $1,631,000 |\n| Chief technology officer | $470,000      | $306,000       | $940,000      | $1,716,000 |",
+   "table_otsl": "<ched>Role<ched>Base salary<ched>Target bonus<ched>Stock award<ched>Total<nl><rhed>Chief executive<fcel>$640,000<fcel>$512,000<fcel>$1,900,000<fcel>$3,052,000<nl><rhed>Chief financial officer<fcel>$455,000<fcel>$296,000<fcel>$880,000<fcel>$1,631,000<nl><rhed>Chief technology officer<fcel>$470,000<fcel>$306,000<fcel>$940,000<fcel>$1,716,000<nl>",
+   "heading_path": "Packages",
+   "bbox": {
+    "x0": 0.09694832503193557,
+    "y0": 0.16490671993081085,
+    "x1": 0.844926468049637,
+    "y1": 0.2852606430552364
+   }
+  }
+ ]
+}

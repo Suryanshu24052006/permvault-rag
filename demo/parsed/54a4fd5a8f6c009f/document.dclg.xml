@@ -1,0 +1,133 @@
+<doclang version="0.11">
+  <heading level="2">
+    <location value="144"/>
+    <location value="54"/>
+    <location value="368"/>
+    <location value="64"/>
+    Acme Q3 FY26 financial results
+  </heading>
+  <text>
+    <location value="65"/>
+    <location value="70"/>
+    <location value="204"/>
+    <location value="76"/>
+    Document reference: ACM-FIN-7Q31
+  </text>
+  <heading level="2">
+    <location value="65"/>
+    <location value="87"/>
+    <location value="119"/>
+    <location value="95"/>
+    Summary
+  </heading>
+  <text>
+    <location value="65"/>
+    <location value="101"/>
+    <location value="435"/>
+    <location value="123"/>
+    Acme Robotics reported third-quarter revenue of $48.2 million, up 14% from $42.3 million a year earlier. Growth came mainly from warehouse automation contracts. Operating margin rose to 11.6% from 9.8%.
+  </text>
+  <heading level="2">
+    <location value="65"/>
+    <location value="133"/>
+    <location value="182"/>
+    <location value="142"/>
+    Revenue by segment
+  </heading>
+  <table>
+    <location value="64"/>
+    <location value="146"/>
+    <location value="403"/>
+    <location value="205"/>
+    <ched/>
+    Segment ($ million)
+    <ched/>
+    Q3 FY26
+    <ched/>
+    Q3 FY25
+    <ched/>
+    Change
+    <nl/>
+    <rhed/>
+    Warehouse automation
+    <fcel/>
+    29.4
+    <fcel/>
+    23.1
+    <fcel/>
+    27%
+    <nl/>
+    <rhed/>
+    Field service
+    <fcel/>
+    11.7
+    <fcel/>
+    11.9
+    <fcel/>
+    -2%
+    <nl/>
+    <rhed/>
+    Software licences
+    <fcel/>
+    7.1
+    <fcel/>
+    7.3
+    <fcel/>
+    -3%
+    <nl/>
+    <rhed/>
+    Total
+    <fcel/>
+    48.2
+    <fcel/>
+    42.3
+    <fcel/>
+    14%
+    <nl/>
+  </table>
+  <text>
+    <location value="65"/>
+    <location value="218"/>
+    <location value="434"/>
+    <location value="224"/>
+    Field service revenue fell slightly because two maintenance contracts moved into the fourth quarter.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="60"/>
+    <location value="485"/>
+    <location value="138"/>
+    <location value="490"/>
+    Synthetic demo document
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="65"/>
+    <location value="53"/>
+    <location value="164"/>
+    <location value="61"/>
+    Cash and outlook
+  </heading>
+  <text>
+    <location value="65"/>
+    <location value="68"/>
+    <location value="428"/>
+    <location value="81"/>
+    Cash and equivalents were $63.5 million at quarter end. Free cash flow was $5.9 million after $3.2 million of capital spending on the Pune test site.
+  </text>
+  <text>
+    <location value="65"/>
+    <location value="87"/>
+    <location value="361"/>
+    <location value="93"/>
+    For the full year, management expects revenue between $190 and $196 million.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="60"/>
+    <location value="485"/>
+    <location value="138"/>
+    <location value="490"/>
+    Synthetic demo document
+  </page_footer>
+</doclang>

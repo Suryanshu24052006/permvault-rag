@@ -1,0 +1,82 @@
+{
+ "doc_id": "9955a364e04da9e3",
+ "tenant_id": "acme",
+ "allowed_roles": [
+  "admin",
+  "finance",
+  "intern"
+ ],
+ "title": "Acme new starter handbook",
+ "source_sha256": "1ecd92645f33f4cb13b2e64051c218b1b552ba2c5d5bc8d003f4753eb827cf69",
+ "parser_version": "docling 2.159.2",
+ "pages": [
+  {
+   "page": 1,
+   "width": 612.0,
+   "height": 792.0,
+   "image": "pages/1.png"
+  }
+ ],
+ "chunks": [
+  {
+   "chunk_id": "9955a364e04da9e3-0000",
+   "page": 1,
+   "ordinal": 0,
+   "kind": "text",
+   "text": "Document reference: ACM-ALL-2H08",
+   "table_otsl": null,
+   "heading_path": "Acme new starter handbook",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.13739898989898996,
+    "x1": 0.3998692810457517,
+    "y1": 0.1490782828282829
+   }
+  },
+  {
+   "chunk_id": "9955a364e04da9e3-0001",
+   "page": 1,
+   "ordinal": 1,
+   "kind": "text",
+   "text": "Core hours are 10:00 to 16:00. Interns work up to 35 hours a week and agree remote days with their manager. Two remote days a week are normal.",
+   "table_otsl": null,
+   "heading_path": "Working hours",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.19800505050505057,
+    "x1": 0.8513071895424835,
+    "y1": 0.22483585858585864
+   }
+  },
+  {
+   "chunk_id": "9955a364e04da9e3-0002",
+   "page": 1,
+   "ordinal": 2,
+   "kind": "text",
+   "text": "Meals while travelling are repaid up to $45 a day. Submit receipts within 30 days. Anything above $200 needs approval before you buy it.",
+   "table_otsl": null,
+   "heading_path": "Expenses",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.2737626262626263,
+    "x1": 0.8703594771241829,
+    "y1": 0.3005934343434344
+   }
+  },
+  {
+   "chunk_id": "9955a364e04da9e3-0003",
+   "page": 1,
+   "ordinal": 3,
+   "kind": "table",
+   "text": "| Leave type                 |   Interns |   Employees |\n|----------------------------|-----------|-------------|\n| Paid holiday (days a year) |        12 |          24 |\n| Sick leave (days a year)   |         8 |          12 |",
+   "table_otsl": "<ched>Leave type<ched>Interns<ched>Employees<nl><rhed>Paid holiday (days a year)<fcel>12<fcel>24<nl><rhed>Sick leave (days a year)<fcel>8<fcel>12<nl>",
+   "heading_path": "Leave",
+   "bbox": {
+    "x0": 0.12554892994999106,
+    "y0": 0.3444204234113597,
+    "x1": 0.6929483351364635,
+    "y1": 0.4144554908829506
+   }
+  }
+ ]
+}

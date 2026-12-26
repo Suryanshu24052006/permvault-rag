@@ -1,0 +1,66 @@
+{
+ "doc_id": "860726ec97d9a8da",
+ "tenant_id": "globex",
+ "allowed_roles": [
+  "admin",
+  "finance"
+ ],
+ "title": "Globex Project Lantern merger plan",
+ "source_sha256": "8668d7173d5a7b246320cd27a8625235e2cb60449e90f7b69cc67778238bd529",
+ "parser_version": "docling 2.159.2",
+ "pages": [
+  {
+   "page": 1,
+   "width": 612.0,
+   "height": 792.0,
+   "image": "pages/1.png"
+  }
+ ],
+ "chunks": [
+  {
+   "chunk_id": "860726ec97d9a8da-0000",
+   "page": 1,
+   "ordinal": 0,
+   "kind": "text",
+   "text": "Document reference: GBX-MNA-3L77",
+   "table_otsl": null,
+   "heading_path": "Globex Project Lantern merger plan",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.13739898989898996,
+    "x1": 0.4025980392156863,
+    "y1": 0.1490782828282829
+   }
+  },
+  {
+   "chunk_id": "860726ec97d9a8da-0001",
+   "page": 1,
+   "ordinal": 1,
+   "kind": "text",
+   "text": "Globex plans to acquire Initech for $310 million in cash and stock. Revenue synergies are estimated at $22 million a year by the third year.",
+   "table_otsl": null,
+   "heading_path": "Offer",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.19800505050505057,
+    "x1": 0.8685294117647057,
+    "y1": 0.22483585858585864
+   }
+  },
+  {
+   "chunk_id": "860726ec97d9a8da-0002",
+   "page": 1,
+   "ordinal": 2,
+   "kind": "text",
+   "text": "Signing is planned for 9 May. The deal stays confidential until then.",
+   "table_otsl": null,
+   "heading_path": "Timeline",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.2737626262626263,
+    "x1": 0.6115359477124183,
+    "y1": 0.28544191919191925
+   }
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "doc_id": "54a4fd5a8f6c009f",
+ "tenant_id": "acme",
+ "allowed_roles": [
+  "admin",
+  "finance"
+ ],
+ "title": "Acme Q3 FY26 financial results",
+ "source_sha256": "67f1538971b8e65d75d727eb0b1503717b85dbab1be24a3c43d4bf8e6228dccf",
+ "parser_version": "docling 2.159.2",
+ "pages": [
+  {
+   "page": 1,
+   "width": 612.0,
+   "height": 792.0,
+   "image": "pages/1.png"
+  },
+  {
+   "page": 2,
+   "width": 612.0,
+   "height": 792.0,
+   "image": "pages/2.png"
+  }
+ ],
+ "chunks": [
+  {
+   "chunk_id": "54a4fd5a8f6c009f-0000",
+   "page": 1,
+   "ordinal": 0,
+   "kind": "text",
+   "text": "Document reference: ACM-FIN-7Q31",
+   "table_otsl": null,
+   "heading_path": "Acme Q3 FY26 financial results",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.13739898989898996,
+    "x1": 0.39803921568627454,
+    "y1": 0.1490782828282829
+   }
+  },
+  {
+   "chunk_id": "54a4fd5a8f6c009f-0001",
+   "page": 1,
+   "ordinal": 1,
+   "kind": "text",
+   "text": "Acme Robotics reported third-quarter revenue of $48.2 million, up 14% from $42.3 million a year earlier. Growth came mainly from warehouse automation contracts. Operating margin rose to 11.6% from 9.8%.",
+   "table_otsl": null,
+   "heading_path": "Summary",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.19800505050505057,
+    "x1": 0.8493954248366008,
+    "y1": 0.2399873737373738
+   }
+  },
+  {
+   "chunk_id": "54a4fd5a8f6c009f-0002",
+   "page": 1,
+   "ordinal": 2,
+   "kind": "table",
+   "text": "| Segment ($ million)   |   Q3 FY26 |   Q3 FY25 | Change   |\n|-----------------------|-----------|-----------|----------|\n| Warehouse automation  |      29.4 |      23.1 | 27%      |\n| Field service         |      11.7 |      11.9 | -2%      |\n| Software licences     |       7.1 |       7.3 | -3%      |\n| Total                 |      48.2 |      42.3 | 14%      |",
+   "table_otsl": "<ched>Segment ($ million)<ched>Q3 FY26<ched>Q3 FY25<ched>Change<nl><rhed>Warehouse automation<fcel>29.4<fcel>23.1<fcel>27%<nl><rhed>Field service<fcel>11.7<fcel>11.9<fcel>-2%<nl><rhed>Software licences<fcel>7.1<fcel>7.3<fcel>-3%<nl><rhed>Total<fcel>48.2<fcel>42.3<fcel>14%<nl>",
+   "heading_path": "Revenue by segment",
+   "bbox": {
+    "x0": 0.12578436907599955,
+    "y0": 0.2845229139231672,
+    "x1": 0.7871153588388481,
+    "y1": 0.3996800894689078
+   }
+  },
+  {
+   "chunk_id": "54a4fd5a8f6c009f-0003",
+   "page": 1,
+   "ordinal": 3,
+   "kind": "text",
+   "text": "Field service revenue fell slightly because two maintenance contracts moved into the fourth quarter.",
+   "table_otsl": null,
+   "heading_path": "Revenue by segment",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.42527777777777775,
+    "x1": 0.8467156862745091,
+    "y1": 0.4369570707070707
+   }
+  },
+  {
+   "chunk_id": "54a4fd5a8f6c009f-0004",
+   "page": 2,
+   "ordinal": 4,
+   "kind": "text",
+   "text": "Cash and equivalents were $63.5 million at quarter end. Free cash flow was $5.9 million after $3.2 million of capital spending on the Pune test site.\nFor the full year, management expects revenue between $190 and $196 million.",
+   "table_otsl": null,
+   "heading_path": "Cash and outlook",
+   "bbox": {
+    "x0": 0.12745098039215685,
+    "y0": 0.1323484848484849,
+    "x1": 0.8367320261437907,
+    "y1": 0.1819065656565657
+   }
+  }
+ ]
+}

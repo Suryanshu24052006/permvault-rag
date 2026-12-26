@@ -1,0 +1,104 @@
+<doclang version="0.11">
+  <heading level="2">
+    <location value="135"/>
+    <location value="54"/>
+    <location value="377"/>
+    <location value="64"/>
+    Acme board compensation memo
+  </heading>
+  <text>
+    <location value="65"/>
+    <location value="70"/>
+    <location value="208"/>
+    <location value="76"/>
+    Document reference: ACM-ADM-9X55
+  </text>
+  <heading level="2">
+    <location value="65"/>
+    <location value="87"/>
+    <location value="249"/>
+    <location value="95"/>
+    Proposed executive pay for FY27
+  </heading>
+  <text>
+    <location value="65"/>
+    <location value="101"/>
+    <location value="443"/>
+    <location value="115"/>
+    The compensation committee proposes the packages below. This memo is restricted to administrators until the board votes on 14 March.
+  </text>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="60"/>
+    <location value="485"/>
+    <location value="138"/>
+    <location value="490"/>
+    Synthetic demo document
+  </page_footer>
+  <page_break/>
+  <heading level="2">
+    <location value="50"/>
+    <location value="69"/>
+    <location value="92"/>
+    <location value="79"/>
+    Packages
+  </heading>
+  <table>
+    <location value="50"/>
+    <location value="84"/>
+    <location value="433"/>
+    <location value="146"/>
+    <ched/>
+    Role
+    <ched/>
+    Base salary
+    <ched/>
+    Target bonus
+    <ched/>
+    Stock award
+    <ched/>
+    Total
+    <nl/>
+    <rhed/>
+    Chief executive
+    <fcel/>
+    $640,000
+    <fcel/>
+    $512,000
+    <fcel/>
+    $1,900,000
+    <fcel/>
+    $3,052,000
+    <nl/>
+    <rhed/>
+    Chief financial officer
+    <fcel/>
+    $455,000
+    <fcel/>
+    $296,000
+    <fcel/>
+    $880,000
+    <fcel/>
+    $1,631,000
+    <nl/>
+    <rhed/>
+    Chief technology officer
+    <fcel/>
+    $470,000
+    <fcel/>
+    $306,000
+    <fcel/>
+    $940,000
+    <fcel/>
+    $1,716,000
+    <nl/>
+  </table>
+  <page_footer>
+    <layer value="furniture"/>
+    <location value="47"/>
+    <location value="477"/>
+    <location value="106"/>
+    <location value="483"/>
+    Synthetic demo document
+  </page_footer>
+</doclang>
