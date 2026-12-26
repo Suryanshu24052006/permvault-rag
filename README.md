@@ -33,12 +33,12 @@ docker compose up --build
 
 Open http://localhost:3000. The default answer model is an offline stub that quotes the best matching sentence. For written answers, set `PERMVAULT_LLM=openai` with any OpenAI-compatible endpoint; see `.env.example`.
 
-Without Docker, start Qdrant 1.21 and copy `.env.example` to `.env`, set a secret and load it into your shell, then:
+Without Docker, start Qdrant 1.21 and copy `.env.example` to `.env` and set a secret, then:
 
 ```bash
 uv sync --extra api --extra mcp --extra ingest
-uv run python -m pipelines.ingest.index demo/parsed
-uv run uvicorn permvault_api.main:create_app --factory --port 8000
+uv run --env-file .env python -m pipelines.ingest.index demo/parsed
+uv run --env-file .env uvicorn permvault_api.main:create_app --factory --port 8000
 pnpm install && pnpm --filter web dev
 ```
 
@@ -63,6 +63,8 @@ None yet. The full comparison needs a GPU run on Kaggle; [evals/README.md](evals
 
 - The injection tests use a model that obeys the attacker, and show the rest of the system still holds. They do not measure how well a real model resists injection.
 - Tokens last 15 minutes, so removing a role takes up to that long to apply.
+- The text models are English-only.
+- `/metrics` needs no token. It holds counts and timings, no document names, but keep it off the public internet.
 - There is no per-user rate limit. Put one in front of a public deployment.
 - BM25 lives in memory and loads at start-up, so newly indexed documents need an API restart.
 - Demo sign-in hands out tokens to anyone. It exists only when `PERMVAULT_ENV=demo`.

@@ -20,7 +20,9 @@ services:
       PERMVAULT_LLM_MODEL: ${PERMVAULT_LLM_MODEL:-}
       PERMVAULT_LLM_API_KEY: ${PERMVAULT_LLM_API_KEY:-}
       QDRANT_URL: http://qdrant:6333
-    volumes: ["data:/app/data"]
+    volumes:
+      - data:/app/data
+      - ./evals:/app/evals:ro # results.json, once a full evaluation has written it
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
       qdrant: { condition: service_healthy }

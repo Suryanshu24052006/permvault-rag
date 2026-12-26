@@ -259,28 +259,28 @@ retrieve → grade ─ enough ─→ generate → validate ─ ok ─→ answer
 
 Each task ends with its own checks passing and one commit.
 
-- [ ] **1. Scaffold.** `git init`, workspaces, Compose file, `CLAUDE.md` files, `.env.example`, empty packages.
+- [x] **1. Scaffold.** `git init`, workspaces, Compose file, `CLAUDE.md` files, `.env.example`, empty packages.
   *Check:* `uv sync --frozen`, `pnpm install --frozen-lockfile`, `ruff check`.
 
-- [ ] **2. Failing tests, committed alone** as `test: specify ACL, RRF, MCP and agent limits`.
+- [x] **2. Failing tests, committed alone** as `test: specify ACL, RRF, MCP and agent limits`.
   - `test_acl.py`: missing context, tenant or roles raises `MissingAclError`; the store is **never called** when it does; Qdrant filter has both conditions; every prefetch is filtered; adding `globex` documents does not change `acme` BM25 scores; `admin` cannot cross tenants.
   - `test_rrf.py`: rank 1 in two lists scores `2/61`; one list at rank 3 scores `1/63`; ties are stable; an empty list is ignored; duplicate ids in one list raise `ValueError`.
   - `test_mcp_schema.py`: tool names equal exactly the two above; both read-only; no input named tenant, role or filter.
   - `test_agent_limits.py`: 3 retrievals maximum, then `abstained/no_evidence`; the budget is never exceeded; invalid output abstains.
   *Check:* pytest collects them all and they fail because the code is missing.
 
-- [ ] **3. Core:** `acl.py`, `schemas.py`, `bm25.py`, `metadata.py`, `store.py`. *Check:* `test_acl.py` passes.
-- [ ] **4. AST check** with bad and good fixtures. *Check:* flags each bad snippet, passes on the repo.
-- [ ] **5. Ingestion:** parse, chunk, render, text embeddings, upsert, demo corpus. *Check:* one PDF with a table yields JSON, DocLang with OTSL cells, page PNGs and boxes that overlay the right text; a document without roles is refused.
-- [ ] **6. Retrieval:** RRF, dense, rerank, visual stage with a deterministic fake encoder for tests. *Check:* `test_rrf.py`; integration tests on a real Qdrant for all three storage modes.
-- [ ] **7. Kaggle script:** resumable batches, row pooling, upload. Writes embeddings to a file first so an upload failure does not waste GPU time. *Check:* pooling unit tests on non-square grids; dry run on 4 pages.
-- [ ] **8. Agent.** *Check:* `test_agent_limits.py`.
-- [ ] **9. API:** middleware, routes, SSE, metrics. *Check:* route tests including 401, 403, 404 parity and SSE order.
-- [ ] **10. MCP server.** *Check:* `test_mcp_schema.py`; a real client session against the API.
-- [ ] **11. Web app:** role switcher, chat and citation workbench, debug drawer, dashboard. Switching role clears chat, citations and cached images. *Check:* typecheck, build, and a browser pass over all three users plus empty, loading, error and abstained states.
-- [ ] **12. Evals and security suite.** *Check:* security suite passes; the ablation runs end to end on the smoke corpus.
-- [ ] **13. CI:** parallel jobs for lint and types, pytest, ACL check, security, web, and Compose smoke test. *Check:* passes on GitHub once you approve a push.
-- [ ] **14. Final verification** and README, using only measured results.
+- [x] **3. Core:** `acl.py`, `schemas.py`, `bm25.py`, `metadata.py`, `store.py`. *Check:* `test_acl.py` passes.
+- [x] **4. AST check** with bad and good fixtures. *Check:* flags each bad snippet, passes on the repo.
+- [x] **5. Ingestion:** parse, chunk, render, text embeddings, upsert, demo corpus. *Check:* one PDF with a table yields JSON, DocLang with OTSL cells, page PNGs and boxes that overlay the right text; a document without roles is refused.
+- [x] **6. Retrieval:** RRF, dense, rerank, visual stage with a deterministic fake encoder for tests. *Check:* `test_rrf.py`; integration tests on a real Qdrant for all three storage modes.
+- [x] **7. Kaggle script:** resumable batches, row pooling, upload. Writes embeddings to a file first so an upload failure does not waste GPU time. *Check:* pooling unit tests on non-square grids; dry run on 4 pages.
+- [x] **8. Agent.** *Check:* `test_agent_limits.py`.
+- [x] **9. API:** middleware, routes, SSE, metrics. *Check:* route tests including 401, 403, 404 parity and SSE order.
+- [x] **10. MCP server.** *Check:* `test_mcp_schema.py`; a real client session against the API.
+- [x] **11. Web app:** role switcher, chat and citation workbench, debug drawer, dashboard. Switching role clears chat, citations and cached images. *Check:* typecheck, build, and a browser pass over all three users plus empty, loading, error and abstained states.
+- [x] **12. Evals and security suite.** *Check:* security suite passes; the ablation runs end to end on the smoke corpus.
+- [x] **13. CI:** parallel jobs for lint and types, pytest, ACL check, security, web, and Compose smoke test. *Check:* passes on GitHub once you approve a push.
+- [x] **14. Final verification** and README, using only measured results.
 
 **Needs you:** running the Kaggle notebook (your account), an LLM key if you want real answers, and approval to push. Without the Kaggle run everything else still works, and the dashboard keeps its empty state.
 
