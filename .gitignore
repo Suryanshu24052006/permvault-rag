@@ -14,3 +14,5 @@ data/
 .superpowers/
 evals/results.smoke.json
 dist/
+apps/web/out/
+apps/web/AGENTS.md

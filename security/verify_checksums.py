@@ -54,7 +54,7 @@ def repository_problems() -> list[str]:
     for path in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
         text = path.read_text("utf-8")
         problems += action_problems(text, path.name) + image_problems(text, path.name)
-    dockerfiles = sorted((ROOT / "apps").glob("*/Dockerfile"))
+    dockerfiles = [*sorted((ROOT / "apps").glob("*/Dockerfile")), ROOT / "deploy" / "Dockerfile"]
     for path in [ROOT / "docker-compose.yml", *dockerfiles]:
         problems += image_problems(path.read_text("utf-8"), str(path.relative_to(ROOT)))
     for name in ("uv.lock", "pnpm-lock.yaml"):

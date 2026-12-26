@@ -26,6 +26,12 @@ class Reranker(Protocol):
     def score(self, question: str, texts: Sequence[str]) -> list[float]: ...
 
 
+def _threads() -> int | None:
+    """Small hosts report every core of the machine, so the count can be set."""
+    value = os.environ.get("PERMVAULT_THREADS")
+    return int(value) if value else None
+
+
 class BgeEncoder:
     dim = 384
 
@@ -33,7 +39,9 @@ class BgeEncoder:
         from fastembed import TextEmbedding
 
         path = ensure_model("bge-small-en-v1.5")
-        self._model = TextEmbedding("BAAI/bge-small-en-v1.5", specific_model_path=str(path))
+        self._model = TextEmbedding(
+            "BAAI/bge-small-en-v1.5", specific_model_path=str(path), threads=_threads()
+        )
 
     def embed_documents(self, texts: Sequence[str]) -> list[list[float]]:
         return [v.tolist() for v in self._model.embed(list(texts), batch_size=32)]
@@ -44,12 +52,23 @@ class BgeEncoder:
 
 
 class MiniLmReranker:
+    """The 8-bit build: a quarter of the memory of the full one."""
+
+    _NAME = "permvault/ms-marco-MiniLM-L-6-v2-int8"
+
     def __init__(self) -> None:
+        from fastembed.common.model_description import ModelSource
         from fastembed.rerank.cross_encoder import TextCrossEncoder
 
+        if all(m["model"] != self._NAME for m in TextCrossEncoder.list_supported_models()):
+            TextCrossEncoder.add_custom_model(
+                self._NAME,
+                ModelSource(hf="Xenova/ms-marco-MiniLM-L-6-v2"),
+                model_file="onnx/model_int8.onnx",
+            )
         path = ensure_model("ms-marco-MiniLM-L-6-v2")
         self._model = TextCrossEncoder(
-            "Xenova/ms-marco-MiniLM-L-6-v2", specific_model_path=str(path)
+            self._NAME, specific_model_path=str(path), threads=_threads()
         )
 
     def score(self, question: str, texts: Sequence[str]) -> list[float]:

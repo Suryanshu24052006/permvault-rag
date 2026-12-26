@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: permvault-rag
+    runtime: docker
+    plan: free
+    dockerfilePath: ./deploy/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: PERMVAULT_JWT_SECRET
+        generateValue: true

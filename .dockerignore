@@ -10,6 +10,7 @@
 !pipelines
 !agents
 !apps
+!deploy
 !demo/__init__.py
 !demo/parsed
 **/node_modules

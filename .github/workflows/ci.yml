@@ -75,6 +75,39 @@ jobs:
       - run: pnpm --filter web typecheck
       - run: pnpm --filter web build
 
+  hosted:
+    name: Hosted demo in 512 MB
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: docker build -f deploy/Dockerfile -t hosted .
+      - name: Run with the memory limit of the free host
+        run: |
+          docker run -d --name hosted --memory 512m --memory-swap 512m --cpus 0.5 -p 8000:10000 \
+            -e PORT=10000 -e PERMVAULT_JWT_SECRET="$(openssl rand -hex 32)" hosted
+          timeout 120 sh -c 'until curl -sf localhost:8000/healthz; do sleep 1; done'
+          ask() {
+            token=$(curl -sf localhost:8000/v1/demo/token -H 'content-type: application/json' -d "{\"user\":\"$1\"}" | jq -r .token)
+            curl -sf localhost:8000/v1/query -H "Authorization: Bearer $token" -H 'content-type: application/json' \
+              -d '{"question":"What is the chief executive base salary?"}'
+          }
+          for i in 1 2 3; do
+            ask admin > admin.txt; ask user_intern > intern.txt
+            grep -q '640,000' admin.txt
+            if grep -q '640,000' intern.txt; then exit 1; fi
+            grep -q '"status": "abstained"' intern.txt
+          done
+          grep -h '"latency_ms"' admin.txt intern.txt | grep -o '"latency_ms".*'
+          curl -sf localhost:8000/ | grep -q PermVault
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/v1/documents)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8000/metrics)" = 404
+          docker exec hosted sh -c 'echo "peak MB: $(($(cat /sys/fs/cgroup/memory.peak) / 1048576))"; grep oom_kill /sys/fs/cgroup/memory.events'
+          docker exec hosted grep -q '^oom_kill 0$' /sys/fs/cgroup/memory.events
+      - if: failure()
+        run: docker logs hosted
+
   compose:
     name: Compose stack
     runs-on: ubuntu-latest

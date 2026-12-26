@@ -17,11 +17,15 @@ const csp = [
   "form-action 'self'",
 ].join("; ");
 
+// WEB_EXPORT builds plain files for the hosted demo, where deploy/hosted.py sets these headers.
+const exported = process.env.WEB_EXPORT === "1";
+
 const config: NextConfig = {
-  output: "standalone",
+  output: exported ? "export" : "standalone",
+  trailingSlash: exported,
   outputFileTracingRoot: path.join(import.meta.dirname, "../.."),
   poweredByHeader: false,
-  headers: async () => [
+  headers: exported ? undefined : async () => [
     {
       source: "/:path*",
       headers: [

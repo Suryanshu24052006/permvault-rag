@@ -1,6 +1,6 @@
 # PermVault-RAG: bootstrap plan
 
-**Status:** awaiting approval. No product code exists yet.
+**Status:** built. Section 6 onwards lists the steps; two are still unticked.
 
 **Goal:** a multi-tenant, multimodal RAG platform in which a user can never retrieve, cite, view or infer content they are not permitted to see, with measured retrieval quality and a security suite that runs in CI.
 

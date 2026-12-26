@@ -30,7 +30,7 @@ export function useSession(): Session {
 }
 
 export function Shell({ children }: { children: ReactNode }) {
-  const path = usePathname();
+  const path = usePathname().replace(/(.)\/$/, "$1");
   const [user, setUser] = useState<DemoUser>("user_finance");
   const [session, setSession] = useState<Session | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -52,6 +52,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const tab = (href: string, label: string) => (
     <Link
       href={href}
+      prefetch={false}
       aria-current={path === href ? "page" : undefined}
       className="border-b-2 border-transparent py-1 text-muted hover:text-ink aria-[current=page]:border-accent aria-[current=page]:text-ink"
     >
@@ -65,7 +66,9 @@ export function Shell({ children }: { children: ReactNode }) {
         <span className="text-lg font-semibold tracking-tight">PermVault</span>
         <nav className="flex gap-5">
           {tab("/", "Workbench")}
-          {tab("/evaluation", "Evaluation")}
+          {tab("/pipeline", "3D view")}
+          {/* The hosted demo has no evaluation results to show. */}
+          {process.env.NEXT_PUBLIC_HOSTED_DEMO !== "1" && tab("/evaluation", "Evaluation")}
         </nav>
         <fieldset className="flex items-center gap-3 sm:ml-auto">
           <legend className="sr-only">Signed-in role</legend>
