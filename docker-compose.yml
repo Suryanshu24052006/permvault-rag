@@ -1,0 +1,52 @@
+# CPU-only local stack. The default model is an offline stub, so no key is needed.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.21.0@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23
+    volumes: ["qdrant:/qdrant/storage"]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    environment:
+      PERMVAULT_ENV: demo
+      PERMVAULT_JWT_SECRET: ${PERMVAULT_JWT_SECRET:?set PERMVAULT_JWT_SECRET in .env}
+      PERMVAULT_WEB_ORIGIN: http://localhost:3000
+      PERMVAULT_LLM: ${PERMVAULT_LLM:-stub}
+      PERMVAULT_LLM_BASE_URL: ${PERMVAULT_LLM_BASE_URL:-}
+      PERMVAULT_LLM_MODEL: ${PERMVAULT_LLM_MODEL:-}
+      PERMVAULT_LLM_API_KEY: ${PERMVAULT_LLM_API_KEY:-}
+      QDRANT_URL: http://qdrant:6333
+    volumes: ["data:/app/data"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      qdrant: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/healthz')"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+
+  mcp:
+    build: { context: ., dockerfile: apps/mcp-server/Dockerfile }
+    environment:
+      PERMVAULT_API_URL: http://api:8000
+    ports: ["127.0.0.1:8765:8765"]
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args: { NEXT_PUBLIC_API_URL: http://localhost:8000 }
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      api: { condition: service_healthy }
+
+volumes:
+  qdrant:
+  data:

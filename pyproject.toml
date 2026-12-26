@@ -1,0 +1,70 @@
+[project]
+name = "permvault-rag"
+version = "0.1.0"
+description = "ACL-enforced multimodal enterprise RAG"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.1",
+  "pydantic>=2.12",
+  "qdrant-client>=1.16",
+]
+
+[project.optional-dependencies]
+api = [
+  "fastapi>=0.120",
+  "fastembed>=0.7",
+  "httpx>=0.28",
+  "langgraph>=1.0",
+  "prometheus-client>=0.22",
+  "pyjwt>=2.10",
+  "uvicorn>=0.35",
+]
+mcp = ["httpx>=0.28", "mcp>=2.4,<3"]
+ingest = ["docling>=2.100", "fastembed>=0.7", "pillow>=11", "reportlab>=4.4"]
+visual = ["accelerate>=1.0", "torch>=2.6", "transformers>=5.0"]
+
+[dependency-groups]
+dev = ["mypy>=1.18", "pytest>=8.4", "ruff>=0.14"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+dev-mode-dirs = [".", "packages/core", "apps/api", "apps/mcp-server"]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+  "agents",
+  "evals",
+  "pipelines",
+  "apps/api/permvault_api",
+  "apps/mcp-server/permvault_mcp",
+  "packages/core/permvault_core",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "security/tests"]
+addopts = "-q --import-mode=importlib"
+markers = ["qdrant: needs a running Qdrant at QDRANT_TEST_URL"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["apps/web", ".tools", "security/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN", "S", "SIM", "RUF"]
+ignore = ["ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "ANN"]
+"security/**" = ["S", "ANN"]
+
+[tool.mypy]
+files = ["packages/core/permvault_core"]
+mypy_path = "packages/core"
+python_version = "3.12"
+strict = true

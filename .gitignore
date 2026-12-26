@@ -1,0 +1,16 @@
+.tools/
+.venv/
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+.env.local
+data/
+.superpowers/
+evals/results.smoke.json
+dist/
