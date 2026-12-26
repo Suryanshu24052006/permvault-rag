@@ -7,7 +7,7 @@ including each prefetch, carries that filter.
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Any, Literal
+from typing import Any, Literal, Self
 
 from qdrant_client import QdrantClient, models
 
@@ -43,6 +43,14 @@ class SecuredStore:
         self._client = client
         self._bm25 = bm25
         self._pages = pages_collection(pages_variant)
+
+    @classmethod
+    def connect(
+        cls, url: str, api_key: str | None, bm25: Bm25Index, *, pages_variant: PagesVariant = "bin"
+    ) -> Self:
+        """Open a store without handing the raw client to the caller."""
+        client = QdrantClient(url=url, api_key=api_key, timeout=30)
+        return cls(client, bm25, pages_variant=pages_variant)
 
     def search_bm25(self, ctx: AclContext | None, question: str, *, limit: int) -> list[StageHit]:
         acl = AclPredicate.from_context(ctx)
